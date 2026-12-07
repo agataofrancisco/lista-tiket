@@ -5,7 +5,7 @@ const TICKET_PRICE = 1000;
 const MIN_PAYING_AGE = 5;
 
 export default function Home() {
-  const [step, setStep] = useState('form');
+  const [step, setStep] = useState('paused');
   const [formData, setFormData] = useState({
     nome: '',
     telefone: '',
@@ -90,10 +90,17 @@ export default function Home() {
       <div className="container">
         <header>
           <h1>Lista Tiket</h1>
-          <p className="subtitle">Compre os seus bilhetes para o evento infantil</p>
+          <p className="subtitle">Bilhetes para evento infantil</p>
+          <p role="status">As reservas e os pagamentos estão temporariamente indisponíveis. Nenhuma cobrança será iniciada nesta página.</p>
         </header>
 
         <main>
+          {step === 'paused' && (
+            <section className="card" role="status">
+              <h2>Reservas suspensas</h2>
+              <p>Estamos a rever o processo de pagamento. Esta página não recebe dados nem emite bilhetes neste momento.</p>
+            </section>
+          )}
           {/* Formulário */}
           {step === 'form' && (
             <section className="card">
@@ -158,7 +165,7 @@ export default function Home() {
                   <p className="total-price">Total a Pagar: {totalPrice.toLocaleString('pt-AO')} Kz</p>
                 </div>
 
-                <button type="submit" className="btn-primary">Continuar para Pagamento</button>
+                <button type="submit" className="btn-primary" disabled>Reservas temporariamente indisponíveis</button>
               </form>
             </section>
           )}
